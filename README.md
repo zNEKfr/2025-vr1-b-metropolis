@@ -1,59 +1,52 @@
-# 2025-VR1-B-Metropolis
+# Metropolis — a city-building simulation game in Java
 
-# SimCity (VR1B)
+Team project (5 students), Bachelor's in Computer Science, Université Paris Cité, 2024–2025.
 
-# Exécuter le projet :
+**Metropolis** is a city-building and management game inspired by SimCity. You lay out zones, roads and buildings, house and employ citizens, balance the economy, and face random events, all on a tile-based map with a moving camera.
 
-Pour cloner le projet :
+## Features
 
-git clone git@moule.informatique.univ-paris-diderot.fr:vr1-b/2025-vr1-b-metropolis.git
+- **Building**: zones and buildings, roads, power lines, demolition, and building upgrades.
+- **Citizens**: housing and jobs, population growth (driven by the prefecture), and satisfaction.
+- **Economy**: budget, taxes, resources and economic tracking.
+- **Networks**:
+  - an electricity grid modelled as a graph;
+  - a road network modelled as a graph;
+  - public transport with linked bus stops.
+- **City indicators**: pollution, crime, health, education, homelessness and popularity, shown in a statistics screen.
+- **Events and disasters**: natural disasters, storms, heat waves, economic and energy crises, political events, and seasons.
+- **Difficulty levels**: peaceful, normal and hard.
+- **Save and load**.
 
-Pour compiler le projet :
+## Technical highlights
 
-cd src\
+- **Java with Swing/AWT** for rendering and the user interface.
+- **MVC architecture**:
+  - `model/` contains the simulation logic;
+  - `view/` contains the panels, dialogs and rendering;
+  - `controller/` handles the mouse, the keyboard and zone selection.
+- **Design**: factory and manager classes (construction, demolition, events, population, resources), graph structures for the electricity and road networks, and a separate calculator class for each city indicator.
+- **Workflow**: the project was built with an issue-driven workflow, with one feature branch per issue.
+
+## Run
+
+From the repository root:
+
+```bash
+cd src
 javac -d bin $(find . -name "*.java")
-
-Pour exécuter le projet :
-
-cd bin\
+cd bin
 java main.java.view.Metropolis
+```
 
-# Auteurs
- - Bounzou Kenz
- - Ghanem Zahra
- - Nanthagopalan Thanus
- - Pan Jonathan
- - Talbi Anis
+## How to play
 
-# Description :
+- Press **Play** and choose a difficulty.
+- Use the left toolbar to place buildings, roads and zones.
+- Right-click a building to upgrade it or view its information.
+- Build a prefecture to bring new citizens.
+- Keys: `d` saves the game, `l` loads it, and `u` shows the city statistics.
 
-SimCity est un jeu de simulation et de gestion où l'on contrôle une ville et ses habitants.
-Le jeu propose 3 difficultés : paisible, normale et difficile.
+## Team
 
-
-# Comment jouer :
-
-Après avoir exécuté le projet, appuyez sur play, puis sélectionnez une difficulté.
-
-Pour pouvoir placer des bâtiments, il faut d'abord créer des zones grâce aux 4 boutons en bas de l'écran.
-
-Pour désélectionner un bâtiment, il suffit de recliquer sur le bouton "Bâtiments".
-
-Pour supprimer un bâtiment, il suffit de cliquer sur le marteau, puis sur le bâtiment.
-
-En faisant un clic droit sur un bâtiment, on peut interagir avec 4 boutons :
- - affiche la liste des identifiants des employés dans la sortie standard
- - améliore le bâtiment
- - rien
- - montre les informations liées au bâtiment
-
-Pour loger ou employer un citoyen, il suffit de cliquer sur le 4eme bouton dans la barre à gauche, ce qui ouvrira un panel
-permettant de loger ou d'employer un citoyen en cliquant sur le bouton, puis sur le bâtiment.
-
-Pour ajouter des citoyens, il faut poser une préfecture.
-
-Pour relier deux bus, il faut cliquer sur le premier bouton d'un bus puis cliquer sur un autre bus.
-
-Pour sauvegarder, appuyer sur d et pour charger la sauvegarde appuyer sur l.
-
-Pour afficher les stats générales, appuyer sur u.
+Kenz Bounzou, Zahra Ghanem, Thanus Nanthagopalan, Jonathan Pan, Anis Talbi. Original repository hosted on the university's GitLab.
